@@ -1,0 +1,27 @@
+<Publish>
+  <DisplayName Value="TriBiome Convergence Beta" />
+  <ShortDescription Value="Explore three climates in one city with Alpine snowfall, Valley showers, desert sandstorms and an F8 weather forecast." />
+  <LongDescription>Build across a snowy west, a grassy valley and a dry eastern desert. Press F8 to compare local weather and check when the next spell is due.
+
+Alpine snowfall comes in spells with clear breaks. Expect light summer snow, moderate fall snow and heavy winter snow with blizzards. Valley showers are occasional, growing from light summer rain to heavy winter downpours. The desert stays dry all year, with extreme summer heat and occasional sandstorms.
+
+Getting started
+On an official or custom map, open F8, select Weather and choose Enable TriBiome on this map for the session. Try a fresh city or a copy of your save first. This package contains the code mod only.
+
+Under Display, choose Fahrenheit or Celsius, cursor weather, particle quality and weather posts in Chirper. For lower overhead, try Performance under Speed and Light particles under Display.
+
+Beta notes
+Regional temperatures are estimates. Local precipitation and road snow include visual effects. Regional cloud masks require volumetric clouds. Distant sky layers may remain visible. Other weather or terrain overrides may conflict. Performance varies by city and hardware. This build has not been verified in gameplay. Developed with AI assistance.</LongDescription>
+  <Thumbnail Value="Properties/Thumbnail.png" />
+  <Screenshot Value="Properties/Gameplay3.png" />
+  <Screenshot Value="Properties/Gameplay1.png" />
+  <Screenshot Value="Properties/Gameplay2.png" />
+  <Screenshot Value="Properties/Gameplay4.png" />
+  <Tag Value="Code Mod" />
+  <ModVersion Value="0.7.34" />
+  <GameVersion Value="1.7.0f1" />
+  <ChangeLog>0.7.34 adds spring flurries and brief valley showers, and replaces screen-space storm effects with wind-driven volumetric fog. Enable volumetric fog to see the new storm layers.</ChangeLog>
+</Publish>
+
+
+

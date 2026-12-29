@@ -1,0 +1,88 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>TriBiomeConvergence</AssemblyName>
+    <RootNamespace>TriBiomeConvergence</RootNamespace>
+    <Version>0.7.34</Version>
+    <AssemblyVersion>0.7.34.0</AssemblyVersion>
+    <FileVersion>0.7.34.0</FileVersion>
+    <Configurations>Debug;Release</Configurations>
+    <PublishConfigurationPath>Properties\PublishConfiguration.xml</PublishConfigurationPath>
+    <ToolchainPath Condition="'$(CSII_TOOLPATH)' != ''">$(CSII_TOOLPATH)</ToolchainPath>
+    <ToolchainPath Condition="'$(ToolchainPath)' == ''">$([System.Environment]::GetEnvironmentVariable('CSII_TOOLPATH', 'EnvironmentVariableTarget.User'))</ToolchainPath>
+  </PropertyGroup>
+  <Import Project="$(ToolchainPath)\Mod.props" Condition="'$(LocalBuild)' != 'true' And Exists('$(ToolchainPath)\Mod.props')" />
+  <Import Project="$(ToolchainPath)\Mod.targets" Condition="'$(LocalBuild)' != 'true' And Exists('$(ToolchainPath)\Mod.targets')" />
+  <Target Name="RequireCS2Toolchain" BeforeTargets="PrepareForBuild" Condition="'$(LocalBuild)' != 'true' And (!Exists('$(ToolchainPath)\Mod.props') Or !Exists('$(ToolchainPath)\Mod.targets'))">
+    <Error Text="Install Cities: Skylines II Modding Toolchain and reopen your terminal so CSII_TOOLPATH is set." />
+  </Target>
+  <ItemGroup Condition="'$(LocalBuild)' != 'true'">
+    <Reference Include="Unity.RenderPipelines.Core.Runtime"><Private>false</Private></Reference>
+    <Reference Include="Unity.RenderPipelines.HighDefinition.Runtime"><Private>false</Private></Reference>
+    <Reference Include="Game"><Private>false</Private></Reference>
+    <Reference Include="Colossal.Core"><Private>false</Private></Reference>
+    <Reference Include="Colossal.Logging"><Private>false</Private></Reference>
+    <Reference Include="Unity.Entities"><Private>false</Private></Reference>
+    <Reference Include="Unity.Collections"><Private>false</Private></Reference>
+    <Reference Include="Unity.Mathematics"><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.VFXModule"><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><Private>false</Private></Reference>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <PropertyGroup Condition="'$(LocalBuild)' == 'true'">
+    <AssemblySearchPaths>$(GameManaged);$(AssemblySearchPaths)</AssemblySearchPaths>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(LocalBuild)' == 'true'">
+    <Reference Include="$(GameManaged)\Colossal.*.dll;$(GameManaged)\Unity.*.dll;$(GameManaged)\UnityEngine.*.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(GameManaged)\Game.dll"><Private>false</Private></Reference>
+  </ItemGroup>
+  <Target Name="RecordTriBiomeOutput" AfterTargets="Build">
+    <WriteLinesToFile File="$(MSBuildProjectDirectory)\build-output.txt" Lines="$(TargetPath)" Overwrite="true" />
+  </Target>
+  <PropertyGroup Condition="'$(Edition)' == 'Full'">
+    <DefineConstants>$(DefineConstants);FULL_MAP</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(Edition)' == 'Full'">
+    <EmbeddedResource Include="MapAssets/Terrain.rgb" LogicalName="TriBiome.Terrain.rgb" />
+    <EmbeddedResource Include="MapAssets/heightmap.deflate" LogicalName="TriBiome.heightmap.deflate" />
+    <EmbeddedResource Include="MapAssets/worldmap.deflate" LogicalName="TriBiome.worldmap.deflate" />
+  </ItemGroup>
+</Project>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
